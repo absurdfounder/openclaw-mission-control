@@ -24,6 +24,7 @@ from app.api.boards import router as boards_router
 from app.api.gateway import router as gateway_router
 from app.api.gateways import router as gateways_router
 from app.api.metrics import router as metrics_router
+from app.api.monitoring import router as monitoring_router
 from app.api.organizations import router as organizations_router
 from app.api.skills_marketplace import router as skills_marketplace_router
 from app.api.souls_directory import router as souls_directory_router
@@ -70,6 +71,10 @@ OPENAPI_TAGS = [
     {
         "name": "metrics",
         "description": "Aggregated operational and board analytics metrics endpoints.",
+    },
+    {
+        "name": "monitoring",
+        "description": "Phase 4 bridge monitoring health and SLA breach summary endpoints.",
     },
     {
         "name": "organizations",
@@ -163,6 +168,7 @@ _OPENAPI_EXAMPLE_TAGS = {
     "activity",
     "gateways",
     "metrics",
+    "monitoring",
     "organizations",
     "souls-directory",
     "skills",
@@ -529,6 +535,7 @@ api_v1.include_router(activity_router)
 api_v1.include_router(gateway_router)
 api_v1.include_router(gateways_router)
 api_v1.include_router(metrics_router)
+api_v1.include_router(monitoring_router)
 api_v1.include_router(organizations_router)
 api_v1.include_router(souls_directory_router)
 api_v1.include_router(skills_marketplace_router)
